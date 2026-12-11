@@ -1,15 +1,87 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Bhoomi Jain</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bhoomi's blog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <h1>Bhoomi </h1>
 
- <a href="weather-oracle.html">
-  Weather Oracle™
-</a>
-  </a>
+<body class="home-page">
+
+<aside class="sidebar">
+    <div class="site-name">bhoomi's blog</div>
+</aside>
+
+<main class="home">
+
+    <!-- Short intro: write whatever you like here -->
+    <p class="intro">Experiments, visuals and process notes.</p>
+
+    <!--
+        TAGS
+        To add a new tag, copy one <button> line and change the word
+        in both places.
+    -->
+    <nav class="tag-filter" id="tagFilter">
+        <button class="tag" data-tag="all">all</button>
+        <button class="tag" data-tag="personal">#personal</button>
+        <button class="tag" data-tag="sound">#sound</button>
+        <button class="tag" data-tag="experiments">#experiments</button>
+        <button class="tag" data-tag="art">#art</button>
+        <button class="tag" data-tag="writing">#writing</button>
+    </nav>
+
+    <!--
+        POSTS (newest first)
+        To add a post, copy one <li> block below, paste it at the TOP,
+        and change the tags, the link, the title and the date.
+        Tags go in data-tags, separated by commas, without the #.
+    -->
+    <ul class="post-list" id="postList">
+
+        <li data-tags="experiments, art">
+            <a href="weather-oracle.html">Weather Oracle 3000</a>
+            <span class="post-date">Aug 2026</span>
+        </li>
+
+    </ul>
+
+    <p class="empty" id="empty" hidden>Nothing here yet.</p>
+
+</main>
+
+<script>
+// Filters the list when you click a tag. You don't need to edit this.
+
+const posts = [...document.querySelectorAll("#postList li")];
+const buttons = [...document.querySelectorAll("#tagFilter .tag")];
+
+const tagsOf = li => (li.dataset.tags || "")
+    .split(",").map(t => t.trim().replace("#", "").toLowerCase());
+
+function show(tag) {
+    let shown = 0;
+    posts.forEach(li => {
+        li.hidden = tag !== "all" && !tagsOf(li).includes(tag);
+        if (!li.hidden) shown++;
+    });
+    buttons.forEach(b => b.classList.toggle("active", b.dataset.tag === tag));
+    document.getElementById("empty").hidden = shown > 0;
+}
+
+buttons.forEach(b => b.addEventListener("click", () => {
+    show(b.dataset.tag);
+    history.replaceState(null, "", b.dataset.tag === "all" ? "./" : "#" + b.dataset.tag);
+}));
+
+// a link like index.html#sound opens the homepage already filtered
+const fromLink = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+show(buttons.some(b => b.dataset.tag === fromLink) ? fromLink : "all");
+</script>
 
 </body>
 </html>
