@@ -111,6 +111,59 @@ a {
     color: black;
 }
 
+/* icon tags on the homepage, like desktop icons */
+.tag-filter:has(.icon-tag) {
+    gap: 8px 4px;
+    margin: 56px 0 0;
+}
+
+.icon-tag {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 88px;
+    padding: 4px 0;
+    border: none;
+    border-radius: 0;
+    background: none;
+}
+
+.icon-tag img {
+    width: 64px;            /* exactly 2x the 32px icons */
+    height: 64px;
+    image-rendering: pixelated;  /* keeps the pixels sharp */
+}
+
+.icon-tag span {
+    font-size: 13px;
+    padding: 0 4px;
+}
+
+.icon-tag:hover {
+    color: white;
+}
+
+.icon-tag:hover span {
+    text-decoration: underline;
+}
+
+/* selected tag: label highlighted, like a selected desktop icon */
+.icon-tag.active {
+    background: none;
+    color: white;
+}
+
+.icon-tag.active span {
+    background: white;
+    color: black;
+    text-decoration: none;
+}
+
+.icon-tag.active img {
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.35));
+}
+
 /* post list: title on the left, date on the right */
 .post-list {
     list-style: none;

@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="icons/art.png">
 <link rel="stylesheet" href="style.css">
 </head>
 
@@ -26,19 +27,6 @@
         <p>Currently based out of Goa, I share my home with two wonderful kittens.</p>
     </div>
 
-    <!--
-        TAGS
-        To add a new tag, copy one <button> line and change the word
-        in both places.
-    -->
-    <nav class="tag-filter" id="tagFilter">
-        <button class="tag" data-tag="all">all</button>
-        <button class="tag" data-tag="personal">#personal</button>
-        <button class="tag" data-tag="sound">#sound</button>
-        <button class="tag" data-tag="experiments">#experiments</button>
-        <button class="tag" data-tag="art">#art</button>
-        <button class="tag" data-tag="writing">#writing</button>
-    </nav>
 
     <!--
         POSTS (newest first)
@@ -56,6 +44,21 @@
     </ul>
 
     <p class="empty" id="empty" hidden>Nothing here yet.</p>
+
+    <!--
+        TAGS
+        Each tag is an icon (in the icons folder) with its name under it.
+        To add a new tag, copy one <button> block, change the word in
+        all three places, and add a 32x32 icon with the same name.
+    -->
+    <nav class="tag-filter" id="tagFilter">
+        <button class="tag icon-tag" data-tag="all"><img src="icons/all.png" alt=""><span>all</span></button>
+        <button class="tag icon-tag" data-tag="personal"><img src="icons/personal.png" alt=""><span>#personal</span></button>
+        <button class="tag icon-tag" data-tag="sound"><img src="icons/sound.png" alt=""><span>#sound</span></button>
+        <button class="tag icon-tag" data-tag="experiments"><img src="icons/experiments.png" alt=""><span>#experiments</span></button>
+        <button class="tag icon-tag" data-tag="art"><img src="icons/art.png" alt=""><span>#art</span></button>
+        <button class="tag icon-tag" data-tag="writing"><img src="icons/writing.png" alt=""><span>#writing</span></button>
+    </nav>
 
 </main>
 
