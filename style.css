@@ -167,11 +167,18 @@ a {
     color: #888;
 }
 
+/* tags at the bottom of a post */
 .post .post-tags {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    margin: 16px 0 40px;
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 1px solid #333;
+}
+
+.post h1 {
+    margin-bottom: 40px;
 }
 
 .post h2 {

@@ -32,6 +32,30 @@ body{
     font-family:Space Mono;
 }
 
+/* tags at the bottom of the post */
+.post-tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-top:64px;
+    padding-top:24px;
+    border-top:1px solid #333;
+}
+
+.tag{
+    border:1px solid #555;
+    border-radius:999px;
+    color:#bbb;
+    padding:2px 14px;
+    font-size:13px;
+    text-decoration:none;
+}
+
+.tag:hover{
+    border-color:white;
+    color:white;
+}
+
 .description{
     max-width:870px;
     margin:-120px auto 60px auto;
@@ -168,6 +192,11 @@ body{
     </figcaption>
 
 </figure>
+
+    <div class="post-tags">
+        <a class="tag" href="./#experiments">#experiments</a>
+        <a class="tag" href="./#art">#art</a>
+    </div>
 
 </div>
 
