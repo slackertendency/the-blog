@@ -76,6 +76,10 @@ a {
     color: #ccc;
 }
 
+.intro p {
+    margin: 0 0 12px;
+}
+
 /* tag buttons */
 .tag-filter {
     display: flex;
