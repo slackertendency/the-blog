@@ -64,30 +64,35 @@ a {
     line-height: 1.1;
 }
 
+/* the main column sits in the middle of the page, text aligned left */
 .home {
     max-width: 680px;
     width: 100%;
     box-sizing: border-box;
-    padding: 80px 60px 120px;
+    margin: 0 auto;
+    padding: 96px 40px 120px;
+    text-align: left;
 }
 
 .intro {
-    margin: 0 0 56px;
+    margin: 0 0 40px;
     color: #ccc;
 }
 
+/* small grey heading above the post list */
+.section-label {
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    font-size: 19px;
+    color: #888;
+    margin: 0 0 8px;
+}
+
 .intro p {
-    margin: 0 0 12px;
+    margin: 0 0 14px;
 }
 
-/* tag buttons */
-.tag-filter {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 32px;
-}
-
+/* tag buttons (rounded style, used at the bottom of posts) */
 .tag {
     background: none;
     border: 1px solid #555;
@@ -111,10 +116,15 @@ a {
     color: black;
 }
 
-/* icon tags on the homepage, like desktop icons */
-.tag-filter:has(.icon-tag) {
-    gap: 8px 4px;
-    margin: 56px 0 0;
+/* icon tags on the homepage, like desktop icons.
+   One line, starting at the left edge of the text and ending where the
+   word "field" ends in the intro (406px in), spread out evenly. */
+.tag-filter {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    max-width: 406px;
+    margin: 64px 0 0;
 }
 
 .icon-tag {
@@ -122,21 +132,21 @@ a {
     flex-direction: column;
     align-items: center;
     gap: 6px;
-    width: 88px;
-    padding: 4px 0;
+    padding: 0;
     border: none;
     border-radius: 0;
     background: none;
 }
 
 .icon-tag img {
-    width: 64px;            /* exactly 2x the 32px icons */
-    height: 64px;
+    width: 32px;                 /* the icons' real size: sharpest */
+    height: 32px;
     image-rendering: pixelated;  /* keeps the pixels sharp */
 }
 
 .icon-tag span {
-    font-size: 13px;
+    font-size: 11px;
+    white-space: nowrap;
     padding: 0 4px;
 }
 
@@ -148,23 +158,24 @@ a {
     text-decoration: underline;
 }
 
-/* selected tag: label highlighted, like a selected desktop icon */
 .icon-tag.active {
     background: none;
     color: white;
 }
 
+/* selected tag: pink label and a soft pink glow around the icon */
 .icon-tag.active span {
-    background: white;
+    background: #ff9ad5;
     color: black;
     text-decoration: none;
 }
 
 .icon-tag.active img {
-    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.35));
+    filter: drop-shadow(0 0 6px rgba(255, 154, 213, 0.8));
 }
 
-/* post list: title on the left, date on the right */
+/* post list: date on the left, title on the right, one post per line,
+   lined up with the left edge of the intro */
 .post-list {
     list-style: none;
     padding: 0;
@@ -173,34 +184,37 @@ a {
 
 .post-list li {
     display: flex;
-    justify-content: space-between;
     align-items: baseline;
-    gap: 24px;
-    padding: 12px 0;
-    border-bottom: 1px solid #222;
+    gap: 16px;
+    padding: 8px 0;
 }
 
 .post-list li[hidden] {
     display: none;
 }
 
+.post-list .post-date {
+    flex-shrink: 0;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 14px;
+    color: #777;
+    white-space: pre;
+}
+
 .post-list a {
-    font-family: "Cormorant Garamond", serif;
-    font-size: 24px;
+    font-size: 17px;
     text-decoration: none;
 }
 
 .post-list a:hover {
-    font-style: italic;
-}
-
-.post-list .post-date {
-    flex-shrink: 0;
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
 .empty {
     color: #777;
     font-style: italic;
+    margin: 24px 0 0;
 }
 
 /* ---------- posts ---------- */
@@ -274,5 +288,6 @@ a {
         border-right: none;
         border-bottom: 1px solid #333;
     }
-    .home { padding: 40px 24px 80px; }
+    .site-name { text-align: center; }
+    .home { padding: 48px 24px 80px; }
 }

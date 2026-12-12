@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
-<link rel="icon" type="image/png" href="icons/art.png">
+<link rel="icon" type="image/png" href="icons/favicon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 
@@ -22,28 +22,28 @@
     <!-- Intro: each <p> is one paragraph -->
     <div class="intro">
         <p>Hello!</p>
-        <p>I’m a real person and this is my blog where I share field notes, art, thoughts and anything else.</p>
+        <p>I’m a real person and this is my blog where I share field notes, art, feelings, personal lore and anything else.</p>
         <p>I’m a designer and sound artist. I want to draw more often.</p>
         <p>Currently based out of Goa, I share my home with two wonderful kittens.</p>
     </div>
 
-
     <!--
         POSTS (newest first)
         To add a post, copy one <li> block below, paste it at the TOP,
-        and change the tags, the link, the title and the date.
+        and change the tags, the date (year month day), the link and the title.
         Tags go in data-tags, separated by commas, without the #.
     -->
+    <p class="section-label">posts</p>
     <ul class="post-list" id="postList">
 
         <li data-tags="experiments, art">
+            <span class="post-date">2026 Aug 25</span>
             <a href="weather-oracle.html">Weather Oracle 3000</a>
-            <span class="post-date">Aug 2026</span>
         </li>
 
     </ul>
 
-    <p class="empty" id="empty" hidden>Nothing here yet.</p>
+    <p class="empty" id="empty" hidden>Nothing in <span id="emptyTag"></span> yet.</p>
 
     <!--
         TAGS
@@ -53,11 +53,11 @@
     -->
     <nav class="tag-filter" id="tagFilter">
         <button class="tag icon-tag" data-tag="all"><img src="icons/all.png" alt=""><span>all</span></button>
-        <button class="tag icon-tag" data-tag="personal"><img src="icons/personal.png" alt=""><span>#personal</span></button>
-        <button class="tag icon-tag" data-tag="sound"><img src="icons/sound.png" alt=""><span>#sound</span></button>
-        <button class="tag icon-tag" data-tag="experiments"><img src="icons/experiments.png" alt=""><span>#experiments</span></button>
-        <button class="tag icon-tag" data-tag="art"><img src="icons/art.png" alt=""><span>#art</span></button>
-        <button class="tag icon-tag" data-tag="writing"><img src="icons/writing.png" alt=""><span>#writing</span></button>
+        <button class="tag icon-tag" data-tag="personal"><img src="icons/personal.png" alt=""><span>personal</span></button>
+        <button class="tag icon-tag" data-tag="sound"><img src="icons/sound.png" alt=""><span>sound</span></button>
+        <button class="tag icon-tag" data-tag="experiments"><img src="icons/experiments.png" alt=""><span>experiments</span></button>
+        <button class="tag icon-tag" data-tag="art"><img src="icons/art.png" alt=""><span>art</span></button>
+        <button class="tag icon-tag" data-tag="writing"><img src="icons/writing.png" alt=""><span>writing</span></button>
     </nav>
 
 </main>
@@ -78,15 +78,14 @@ function show(tag) {
         if (!li.hidden) shown++;
     });
     buttons.forEach(b => b.classList.toggle("active", b.dataset.tag === tag));
+    document.getElementById("emptyTag").textContent = tag;
     document.getElementById("empty").hidden = shown > 0;
 }
 
-buttons.forEach(b => b.addEventListener("click", () => {
-    show(b.dataset.tag);
-    history.replaceState(null, "", b.dataset.tag === "all" ? "./" : "#" + b.dataset.tag);
-}));
+buttons.forEach(b => b.addEventListener("click", () => show(b.dataset.tag)));
 
-// a link like index.html#sound opens the homepage already filtered
+// a link like index.html#sound (from a post's tags) opens the homepage
+// already filtered; otherwise every post is shown
 const fromLink = decodeURIComponent(location.hash.slice(1)).toLowerCase();
 show(buttons.some(b => b.dataset.tag === fromLink) ? fromLink : "all");
 </script>
