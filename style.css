@@ -115,15 +115,14 @@ a {
     color: black;
 }
 
-/* icon tags on the homepage, like desktop icons.
-   One line, starting at the left edge of the text and ending where the
-   word "field" ends in the intro (432px in), spread out evenly. */
+/* icon tags on the homepage, like desktop icons: one centred line,
+   between the dotted line and the "posts" label */
 .tag-filter {
     display: flex;
     flex-wrap: nowrap;
-    justify-content: space-between;
-    max-width: 432px;
-    margin: 56px 0 0;
+    justify-content: center;
+    gap: 44px;
+    margin: 0 0 36px;
 }
 
 .icon-tag {
@@ -138,8 +137,8 @@ a {
 }
 
 .icon-tag img {
-    width: 24px;
-    height: 24px;
+    width: 32px;                 /* the icons' real size: sharpest */
+    height: 32px;
     image-rendering: pixelated;  /* keeps the pixels sharp */
 }
 
@@ -282,4 +281,5 @@ a {
 @media (max-width: 700px) {
     .sidebar { position: static; padding: 24px 24px 0; }
     .home { padding: 32px 24px 80px; font-size: 16px; }
+    .tag-filter { gap: 0; justify-content: space-between; }
 }

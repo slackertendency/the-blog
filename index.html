@@ -7,8 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
-<link rel="icon" type="image/png" href="icons/favicon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/favicon-palette.png">
+<link rel="apple-touch-icon" href="icons/favicon-palette.png">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 
 <body class="home-page">
@@ -35,18 +36,6 @@
     -->
     <hr class="divider">
 
-    <p class="section-label">posts</p>
-    <ul class="post-list" id="postList">
-
-        <li data-tags="experiments, art">
-            <span class="post-date">2026 Aug 25</span>
-            <a href="weather-oracle.html">Weather Oracle 3000</a>
-        </li>
-
-    </ul>
-
-    <p class="empty" id="empty" hidden>Nothing in <span id="emptyTag"></span> yet.</p>
-
     <!--
         TAGS
         Each tag is an icon (in the icons folder) with its name under it.
@@ -61,6 +50,18 @@
         <button class="tag icon-tag" data-tag="art"><img src="icons/art.png" alt=""><span>art</span></button>
         <button class="tag icon-tag" data-tag="writing"><img src="icons/writing.png" alt=""><span>writing</span></button>
     </nav>
+
+    <p class="section-label">posts</p>
+    <ul class="post-list" id="postList">
+
+        <li data-tags="experiments, art">
+            <span class="post-date">2026 Aug 25</span>
+            <a href="weather-oracle.html">Weather Oracle 3000</a>
+        </li>
+
+    </ul>
+
+    <p class="empty" id="empty" hidden>Nothing in <span id="emptyTag"></span> yet.</p>
 
 </main>
 
